@@ -23,6 +23,7 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
         private BossCombatPresentation _presentation;
         private BossCombatGate _combatGate;
         private BossSwordInventory _inventory;
+        private BossPhaseController _phase;
 
         private readonly List<ThrownBossSword> _active = new List<ThrownBossSword>();
         private readonly List<BossSword> _preparedSwords = new List<BossSword>();
@@ -79,6 +80,7 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
             _presentation = GetComponent<BossCombatPresentation>();
             _combatGate = GetComponent<BossCombatGate>();
             _inventory = GetComponent<BossSwordInventory>();
+            _phase = GetComponent<BossPhaseController>();
         }
 
         private void OnEnable()
@@ -319,7 +321,9 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
             _launchedSwordCount = _brokenSwordCount = 0;
             _swordRecalled = false;
             RefreshThrowFeedback();
-            if (allBroken && isActiveAndEnabled && !_health.IsDead && (_combatGate == null || _combatGate.IsOpen))
+            // 2페이즈에서 보유 검까지 전부 잃으면 소환전 완료가 그로기를 시작한다.
+            bool awaitsSummon = _phase != null && _phase.CurrentPhase == 2 && _inventory != null && _inventory.LivingCount == 0;
+            if (allBroken && !awaitsSummon && isActiveAndEnabled && !_health.IsDead && (_combatGate == null || _combatGate.IsOpen))
                 _groggy.TryEnterGroggy();
         }
 

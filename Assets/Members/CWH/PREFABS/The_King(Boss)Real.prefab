@@ -13384,14 +13384,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2346691917327231199}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0edf9687d5b4b53a50da599a683b7d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Daramge.Bosses::Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Patterns.SummonPattern
   _warningDuration: 1.3
   _recoveryDuration: 1
-  _cooldown: 18
+  _cooldown: 0
   _warningStarted:
     m_PersistentCalls:
       m_Calls: []
@@ -13402,8 +13402,6 @@ MonoBehaviour:
   _knightPrefab: {fileID: 3679876647263537345, guid: b58b7fc28ea08e347b6a04a77d2722c6, type: 3}
   _firstWarning: {fileID: 4531517547266022274}
   _secondWarning: {fileID: 6294599191099463759}
-  _maximumSelectionDistance: 16
-  _minimumPhase: 2
 --- !u!114 &4650001719414438072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13486,7 +13484,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a88ec899e0e4df2a4611ec4c020d80d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Daramge.Bosses::Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.ChessSummonCatalog
-  _phaseTwoPrefabs: []
+  _phaseTwoPrefabs:
+  - {fileID: 6486243994183556226, guid: 774961789a955a348a2a718fbd269722, type: 3}
 --- !u!114 &547688701287622653
 MonoBehaviour:
   m_ObjectHideFlags: 0
