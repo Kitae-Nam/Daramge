@@ -179,12 +179,20 @@ public class DashRotationPuzzle : MonoBehaviour
         TryRotate(signedLeverArm);
     }
 
-    private void TryRotate(float signedLeverArm)
+    public bool TryReceivePaddleHit(Transform attacker, int direction)
+    {
+        if (attacker == null || attacker != dashPlayer)
+            return false;
+
+        return TryRotate(direction);
+    }
+
+    private bool TryRotate(float signedLeverArm)
     {
         if (!isActiveAndEnabled || isRotating || trainRouteLocked || (isSolved && lockAfterSolved) ||
             Mathf.Abs(signedLeverArm) <= centerDeadZone)
         {
-            return;
+            return false;
         }
 
         int direction = signedLeverArm < 0f ? -1 : 1;
@@ -199,6 +207,7 @@ public class DashRotationPuzzle : MonoBehaviour
         rotationCoroutine = StartCoroutine(
             RotateRoutine(nextStep, direction)
         );
+        return true;
     }
 
     // --------------------------------
