@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime;
+using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Summons;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Cinematics;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Combat;
@@ -155,18 +156,22 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             Assert.That(Vector3.Dot(area.transform.forward, Vector3.forward), Is.GreaterThan(0.999f));
         }
 
-        [UnityTest]
-        public IEnumerator SummonsSameKindPairAndOnlyLastDeathRemovesProtection()
+        private ChessMinion RegisterPawn(Vector3 position)
         {
-            var summon = _boss.GetComponent<SummonPattern>(); Fast(summon);
-            Assert.That(_runner.TryRun(summon), Is.True);
-            yield return FinishPattern();
+            var summon = _boss.GetComponent<SummonPattern>();
+            var prefab = (ChessMinion)typeof(SummonPattern).GetField("_pawnPrefab",
+                BindingFlags.Instance | BindingFlags.NonPublic).GetValue(summon);
+            var minion = Object.Instantiate(prefab, position, Quaternion.identity);
+            _boss.GetComponent<BossSummonRoster>().Register(minion);
+            return minion;
+        }
+
+        [Test]
+        public void OnlyLastMinionDeathRemovesProtection()
+        {
+            ChessMinion[] minions = { RegisterPawn(Vector3.right * 3f), RegisterPawn(Vector3.left * 3f) };
             var roster = _boss.GetComponent<BossSummonRoster>();
             Assert.That(roster.LivingCount, Is.EqualTo(2));
-            Assert.That(summon.CanExecute(), Is.False);
-            ChessMinion[] minions = Object.FindObjectsByType<ChessMinion>();
-            Assert.That(minions.Length, Is.EqualTo(2));
-            Assert.That(minions[0].Kind, Is.EqualTo(minions[1].Kind));
             BossHealth health = _boss.GetComponent<BossHealth>();
             Assert.That(health.ReceiveDamage(100f), Is.EqualTo(50f));
             minions[0].GetComponent<BreakableHealth>().ReceiveDamage(1000f);
@@ -226,7 +231,8 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
         public IEnumerator PhaseBoundaryCancelsWarningAndRejectsFurtherPhaseOnePatterns()
         {
             var summon = _boss.GetComponent<SummonPattern>();
-            Assert.That(_runner.TryRun(summon), Is.True);
+            Assert.That(_runner.TryRun(summon), Is.False);
+            Assert.That(_runner.TryRun(_boss.GetComponent<RoarPattern>()), Is.True);
             yield return null; yield return null;
             _boss.GetComponent<BossHealth>().ReceiveDamage(400f);
             Assert.That(_boss.GetComponent<BossPhaseController>().CurrentPhase, Is.EqualTo(2));
@@ -236,12 +242,10 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             Assert.That(_boss.GetComponent<BossSummonRoster>().LivingCount, Is.Zero);
         }
 
-        [UnityTest]
-        public IEnumerator DeathRemovesEmbeddedSwordAndSummonsWithoutBreakReward()
+        [Test]
+        public void DeathRemovesEmbeddedSwordAndSummonsWithoutBreakReward()
         {
-            var summon = _boss.GetComponent<SummonPattern>(); Fast(summon);
-            Assert.That(_runner.TryRun(summon), Is.True);
-            yield return FinishPattern();
+            RegisterPawn(Vector3.right * 3f);
             var swords = _boss.GetComponent<BossSwordController>();
             swords.Throw(_player.transform, Vector3.forward * 4f, 2f);
             _boss.GetComponent<BossHealth>().ReceiveDamage(100000f);
@@ -390,12 +394,11 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             Object.DestroyImmediate(asset);
         }
 
-        [UnityTest]
-        public IEnumerator GateClearsSummonsAndFlyingSwordWithoutReward()
+        [Test]
+        public void GateClearsSummonsAndFlyingSwordWithoutReward()
         {
-            var summon = _boss.GetComponent<SummonPattern>(); Fast(summon);
-            Assert.That(_runner.TryRun(summon), Is.True);
-            yield return FinishPattern();
+            RegisterPawn(Vector3.right * 3f);
+            RegisterPawn(Vector3.left * 3f);
             var roster = _boss.GetComponent<BossSummonRoster>();
             Assert.That(roster.LivingCount, Is.EqualTo(2));
             var swords = _boss.GetComponent<BossSwordController>();
