@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
 {
-    /// <summary>전환 정리가 끝난 시점에 한 번만 부족한 검을 생성한다. 전투 중 파괴는 보충하지 않는다.</summary>
+    /// <summary>페이즈 전환과 소환전 종료에서 요청한 수만큼 공전 검을 보충한다.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(BossSwordInventory))]
     public sealed class PhaseTwoSwordReplenisher : MonoBehaviour
     {
@@ -14,10 +14,17 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
         public void ReplenishOnce()
         {
             if (_hasReplenished) return;
+            _hasReplenished = FillInventory();
+        }
+
+        public void ReplenishAfterSummon() => FillInventory();
+
+        private bool FillInventory()
+        {
             if (_swordPrefab == null)
             {
                 Debug.LogError("2페이즈 보충용 검 프리팹을 연결해 주세요.", this);
-                return;
+                return false;
             }
 
             var inventory = GetComponent<BossSwordInventory>();
@@ -30,7 +37,7 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
                 sword.name = "Phase two orbit sword";
                 inventory.Register(sword);
             }
-            _hasReplenished = true;
+            return true;
         }
     }
 }

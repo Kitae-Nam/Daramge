@@ -42,6 +42,7 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Summons
         public ChessMinionKind Kind => _kind;
         public int SummonCount => Mathf.Clamp(_summonCount, 1, 2);
         public bool IsAttacking => _state == State.Warning || _state == State.Attacking;
+        public bool IsDefeated => _health != null && _health.IsDead;
         public event Action<ChessMinion> Removed;
 
         private void Awake()
