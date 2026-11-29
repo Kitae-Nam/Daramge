@@ -1,3 +1,5 @@
+#if UNITY_EDITOR
+
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -121,3 +123,4 @@ namespace PlasticArmyMen.Core
         }
     }
 }
+#endif

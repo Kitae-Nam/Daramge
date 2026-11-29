@@ -1,3 +1,5 @@
+using UnityEngine;
+
 namespace CHG._02_Scripts.Player.Respawn
 {
     public interface IRespawnable
@@ -5,5 +7,6 @@ namespace CHG._02_Scripts.Player.Respawn
         void EnterArea(RespawnArea area);
         void ExitArea(RespawnArea area);
         void RespawnFromFall();
+        void RespawnAt(Vector3 position);
     }
 }
