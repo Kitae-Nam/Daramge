@@ -4281,77 +4281,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400000, guid: 24ffbec36ff0592468a8d9ff1a517c4f, type: 3}
   m_PrefabInstance: {fileID: 128297829}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &128975722
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 128975725}
-  - component: {fileID: 128975724}
-  - component: {fileID: 128975723}
-  m_Layer: 0
-  m_Name: CameraPoint (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &128975723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 128975722}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b875edcfaf6abbc43bc09907a61ccd51, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleCameraZone
-  cameraController: {fileID: 698896787}
-  cameraPoint: {fileID: 959225268}
-  orthographicSize: 4
-  nearClipPlane: 0
---- !u!65 &128975724
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 128975722}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.822397, y: 7.225478, z: 13.1499}
-  m_Center: {x: 8.411199, y: 3.112739, z: -0.5741482}
---- !u!4 &128975725
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 128975722}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0.0000026822088}
-  m_LocalPosition: {x: -72.13852, y: 0, z: 7.049444}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 959225268}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!1 &130311128
 GameObject:
   m_ObjectHideFlags: 0
@@ -11354,6 +11283,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 594100015}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &413891872
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 413891873}
+  m_Layer: 0
+  m_Name: RespawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &413891873
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413891872}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -63.49, y: 0, z: -9.74}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &414647237
 GameObject:
@@ -26385,37 +26345,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4962039562683002, guid: bbc12ae2f967ec04e8c3c39eeb92733b, type: 3}
   m_PrefabInstance: {fileID: 956688763}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &959225267
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 959225268}
-  m_Layer: 0
-  m_Name: CameraPoint
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &959225268
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 959225267}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0.060682047, y: 0.93219066, z: -0.17832802, w: 0.3090913}
-  m_LocalPosition: {x: 5.68727, y: 5.973972, z: 7.309556}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 128975725}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &961248044
 GameObject:
   m_ObjectHideFlags: 0
@@ -93417,6 +93346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1 &7320000005
 GameObject:
   m_ObjectHideFlags: 0
@@ -93483,6 +93413,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1 &7320000009
 GameObject:
   m_ObjectHideFlags: 0
@@ -93549,6 +93480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1 &7320000013
 GameObject:
   m_ObjectHideFlags: 0
@@ -93615,6 +93547,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1 &7320000017
 GameObject:
   m_ObjectHideFlags: 0
@@ -93681,6 +93614,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1 &7320000021
 GameObject:
   m_ObjectHideFlags: 0
@@ -93747,6 +93681,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1 &7320000025
 GameObject:
   m_ObjectHideFlags: 0
@@ -93813,6 +93748,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1 &7320000029
 GameObject:
   m_ObjectHideFlags: 0
@@ -93879,6 +93815,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1 &7320000033
 GameObject:
   m_ObjectHideFlags: 0
@@ -93945,6 +93882,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8657e3600aad4387b305b711932f4143, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrafficCarPlayerCollision
+  respawnPoint: {fileID: 0}
 --- !u!1001 &7340000001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -112624,6 +112562,7 @@ MonoBehaviour:
   rail: {fileID: 1203154929}
   player: {fileID: 1193567030}
   paddleVisual: {fileID: 7360000014}
+  direction: 1
   noticeDistance: 7
 --- !u!1 &7360000103
 GameObject:
@@ -112965,6 +112904,7 @@ MonoBehaviour:
   rail: {fileID: 1203154929}
   player: {fileID: 1193567030}
   paddleVisual: {fileID: 7360000114}
+  direction: 1
   noticeDistance: 7
 --- !u!1 &7360000203
 GameObject:
@@ -113343,6 +113283,7 @@ MonoBehaviour:
   rail: {fileID: 96101369}
   player: {fileID: 1193567030}
   paddleVisual: {fileID: 7360000216}
+  direction: 1
   noticeDistance: 7
 --- !u!1 &7360000305
 GameObject:
@@ -113684,6 +113625,7 @@ MonoBehaviour:
   rail: {fileID: 96101369}
   player: {fileID: 1193567030}
   paddleVisual: {fileID: 7360000316}
+  direction: 1
   noticeDistance: 7
 --- !u!1 &7360000405
 GameObject:
@@ -114062,6 +114004,7 @@ MonoBehaviour:
   rail: {fileID: 1552321743}
   player: {fileID: 1193567030}
   paddleVisual: {fileID: 7360000418}
+  direction: 1
   noticeDistance: 7
 --- !u!1 &7360000507
 GameObject:
@@ -114403,6 +114346,7 @@ MonoBehaviour:
   rail: {fileID: 1552321743}
   player: {fileID: 1193567030}
   paddleVisual: {fileID: 7360000518}
+  direction: 1
   noticeDistance: 7
 --- !u!1 &7370000001
 GameObject:
@@ -114691,6 +114635,7 @@ MonoBehaviour:
   rail: {fileID: 132105894}
   player: {fileID: 1193567030}
   paddleVisual: {fileID: 7370000016}
+  direction: 1
   noticeDistance: 7
 --- !u!1 &7370000015
 GameObject:
@@ -115032,6 +114977,7 @@ MonoBehaviour:
   rail: {fileID: 132105894}
   player: {fileID: 1193567030}
   paddleVisual: {fileID: 7370000032}
+  direction: 1
   noticeDistance: 7
 --- !u!1 &7370000031
 GameObject:
@@ -115443,4 +115389,4 @@ SceneRoots:
   - {fileID: 1223934341}
   - {fileID: 304233612}
   - {fileID: 1338490599}
-  - {fileID: 128975725}
+  - {fileID: 413891873}
