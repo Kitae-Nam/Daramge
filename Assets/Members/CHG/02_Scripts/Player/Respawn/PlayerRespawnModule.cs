@@ -58,7 +58,13 @@ namespace CHG._02_Scripts.Player.Respawn
         public void RespawnFromFall()
         {
             if (IsRespawning || _player.IsDead) return;
-            StartCoroutine(RespawnCoroutine(_safeGround.LastSafePosition, null, false)); 
+            StartCoroutine(RespawnCoroutine(_safeGround.LastSafePosition, null, false));
+        }
+
+        public void RespawnAt(Vector3 position)
+        {
+            if (IsRespawning || _player.IsDead) return;
+            StartCoroutine(RespawnCoroutine(position, null, false));
         }
 
         private void HandleDeath()
