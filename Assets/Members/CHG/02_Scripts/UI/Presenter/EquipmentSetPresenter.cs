@@ -11,6 +11,7 @@ namespace CHG._02_Scripts.UI.Presenter
     {
         private const string HiddenClass = "equipment--hidden";
         private const string PipClass = "equipment-set__pip";
+        private const string PipFilledClass = "equipment-set__pip--filled";
         private const string TierLockedClass = "equipment-tier--locked";
 
         private readonly ScrollView _cardContainer;
@@ -58,7 +59,6 @@ namespace CHG._02_Scripts.UI.Presenter
 
             Label badge = card.Q<Label>("set-badge");
             badge.text = $"티어 {reachedTier}";
-            badge.style.backgroundColor = set.Color;
 
             int maxCount = set.Tiers.Max(tier => tier.RequiredCount);
             VisualElement pips = card.Q<VisualElement>("set-pips");
@@ -67,8 +67,7 @@ namespace CHG._02_Scripts.UI.Presenter
             {
                 VisualElement pip = new();
                 pip.AddToClassList(PipClass);
-                if (i < count)
-                    pip.style.backgroundColor = set.Color;
+                pip.EnableInClassList(PipFilledClass, i < count);
                 pips.Add(pip);
             }
 

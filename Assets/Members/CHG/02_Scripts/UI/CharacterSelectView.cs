@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CHG._02_Scripts.CoreSystem.EventBusSystem;
 using CHG._02_Scripts.Player;
+using CHG._02_Scripts.UI.Presenter;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -14,6 +15,8 @@ namespace CHG._02_Scripts.UI
         private const string ButtonClass = "character-select__button";
         private const string ButtonContainerName = "character-button-container";
         private const string CancelButtonName = "cancel-button";
+        private const string CoinClass = "character-select__coin";
+        private const string CurrentClass = "character-select__current";
         
         [SerializeField] private CharacterChange characterChange;
         [SerializeField] private InputActionReference cancelAction;
@@ -70,6 +73,16 @@ namespace CHG._02_Scripts.UI
                 Button btn = new() { text = characterChange.GetDisplayName(i), userData = i };
                 btn.AddToClassList(ButtonClass);
                 btn.RegisterCallback<ClickEvent>(HandleCharacterButtonClicked);
+
+                VisualElement coin = new() { pickingMode = PickingMode.Ignore };
+                coin.AddToClassList(CoinClass);
+                EquipmentUIUtility.SetIcon(coin, characterChange.GetPlayer(i).Icon);
+
+                Label current = new("현재") { pickingMode = PickingMode.Ignore };
+                current.AddToClassList(CurrentClass);
+
+                btn.Add(coin);
+                btn.Add(current);
                 _buttonContainer.Add(btn);
                 _characterButtons.Add(btn);
             }
