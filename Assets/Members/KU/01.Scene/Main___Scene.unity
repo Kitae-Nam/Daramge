@@ -68445,6 +68445,50 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4062619256373206, guid: a2e435ea5b0f606429670d1f3f1f1504, type: 3}
   m_PrefabInstance: {fileID: 1879068737}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1880796478
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1880796479}
+  - component: {fileID: 1880796480}
+  m_Layer: 0
+  m_Name: EndSceneLoader
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1880796479
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1880796478}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -62.59, y: 0, z: -9.54}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1880796480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1880796478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9794fdf19cc834d4eae3941e6bce912f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!114 &1882088126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131714,7 +131758,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
       propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
       propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -131725,6 +131769,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1547099691}
     - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
+      propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1880796480}
+    - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
       propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -131733,8 +131781,16 @@ PrefabInstance:
       value: TryHide
       objectReference: {fileID: 0}
     - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
+      propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: Loader
+      objectReference: {fileID: 0}
+    - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
       propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Map.AppearanceObj, Daramge.Bosses
+      objectReference: {fileID: 0}
+    - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
+      propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: TestEndSceneLoader, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
       propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -132019,4 +132075,5 @@ SceneRoots:
   - {fileID: 1223934341}
   - {fileID: 304233612}
   - {fileID: 1338490599}
+  - {fileID: 1880796479}
   - {fileID: 437631312}
