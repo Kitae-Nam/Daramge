@@ -6,6 +6,7 @@ using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Map;
 using Daramge.BossUI.Members.CWH.SCRIPTS.UI;
 using Memebers.CWH.SCRIPTS.TEST;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
@@ -28,6 +29,7 @@ namespace CWH.SCRIPTS.Cinematics
         [SerializeField] private CharacterChange _characters;
         [SerializeField] private GameObject _puzzleZone;
         [SerializeField] private AppearanceObj _arenaWalls;
+        [SerializeField] private UnityEvent _onBossDefeated;
 
         private CoopChairPuzzle _chair;
         private BossHealth _boss;
@@ -125,6 +127,8 @@ namespace CWH.SCRIPTS.Cinematics
         private void HandleVictory()
         {
             if (_chair != null) _chair.gameObject.SetActive(true);
+            // 씬의 전투 종료 처리는 이번 시도에 생성된 킹이 쓰러졌을 때만 실행한다.
+            _onBossDefeated?.Invoke();
         }
 
         private bool CharacterIsDead()

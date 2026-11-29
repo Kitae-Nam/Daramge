@@ -3,6 +3,7 @@ using System.Collections;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Combat;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Health;
+using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Summons;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Patterns;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Movement;
@@ -53,13 +54,20 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             Assert.That(runner.CurrentPattern, Is.Not.Null, "완성 씬의 자동 AI가 실제 공격을 시작해야 합니다.");
         }
         [UnityTest]
-        public IEnumerator ChairPuzzleSpawnsAFreshKingAfterPlayerDeath()
+        public IEnumerator ChairPuzzleSpawnsAFreshKingAfterPlayerDeath() =>
+            VerifyChairBossRetry("Assets/Members/CWH/SCENCES/DEV_SCENE_3.unity", false);
+
+        [UnityTest]
+        public IEnumerator MainSceneChairBlocksGateTheKingAndAllowARetry() =>
+            VerifyChairBossRetry("Assets/Members/KU/01.Scene/Main___Scene.unity", true);
+
+        private IEnumerator VerifyChairBossRetry(string scenePath, bool hasChairBlocks)
         {
             // 배치 모드에도 씬의 키보드 입력 모듈이 참조할 장치를 제공한다.
             if (Keyboard.current == null) _testKeyboard = InputSystem.AddDevice<Keyboard>();
             // 씬의 기존 HitFeedback 설정에서 발생하는 색상 속성 오류만 허용한다.
             LogAssert.Expect(LogType.Error, "Material 'Dark_Gray (Instance)' with Shader 'Universal Render Pipeline/Lit' doesn't have a color property ''");
-            _loaded = EditorSceneManager.LoadSceneInPlayMode("Assets/Members/CWH/SCENCES/DEV_SCENE_3.unity",
+            _loaded = EditorSceneManager.LoadSceneInPlayMode(scenePath,
                 new LoadSceneParameters(LoadSceneMode.Additive));
             yield return null;
             var encounterType = System.Type.GetType("CWH.SCRIPTS.Cinematics.ChairBossEncounter, Assembly-CSharp");
@@ -78,6 +86,33 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             var bossTemplate = (BossHealth)setup.FindProperty("_bossTemplate").objectReferenceValue;
             Assert.That(bossTemplate.gameObject.activeSelf, Is.False);
             Assert.That(ActiveKing(), Is.Null);
+            var arena = new UnityEditor.SerializedObject(setup.FindProperty("_arenaWalls").objectReferenceValue);
+            var wallRefs = arena.FindProperty("objs");
+            var walls = new GameObject[wallRefs.arraySize];
+            for (int i = 0; i < walls.Length; i++)
+                walls[i] = (GameObject)wallRefs.GetArrayElementAtIndex(i).objectReferenceValue;
+            Assert.That(walls, Has.Length.EqualTo(4));
+            foreach (var wall in walls) Assert.That(wall.activeSelf, Is.False);
+
+            if (hasChairBlocks)
+            {
+                var chair = (MonoBehaviour)Object.FindFirstObjectByType(chairType);
+                var required = new UnityEditor.SerializedObject(chair).FindProperty("requiredBlocks");
+                var tryPull = chairType.GetMethod("TryPullChair");
+                var blockType = System.Type.GetType("BreakableWall, Assembly-CSharp");
+                Assert.That(required.arraySize, Is.EqualTo(2));
+                Assert.That(tryPull.Invoke(chair, null), Is.False);
+                for (int i = 0; i < required.arraySize; i++)
+                {
+                    var block = (GameObject)required.GetArrayElementAtIndex(i).objectReferenceValue;
+                    // 실제 공격으로 사라지는 오브젝트가 의자의 잠금 조건이어야 한다.
+                    var breakable = block.GetComponent(blockType);
+                    Assert.That(breakable, Is.Not.Null);
+                    blockType.GetMethod("Break").Invoke(breakable, null);
+                    yield return null;
+                    if (i == 0) Assert.That(tryPull.Invoke(chair, null), Is.False);
+                }
+            }
 
             // QuickOutline이 최초 등장 때 기존 Read/Write 비활성 모델을 한 번씩 등록한다.
             foreach (string mesh in new[] { "Handle_low.006", "White_King_mesh" })
@@ -87,6 +122,7 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             yield return SolveChair();
             var first = ActiveKing();
             Assert.That(first, Is.Not.Null);
+            foreach (var wall in walls) Assert.That(wall.activeSelf, Is.True);
             Assert.That(intro.GetGenericBinding(animatorTrack), Is.TypeOf<Animator>());
             Assert.That(((Animator)intro.GetGenericBinding(animatorTrack)).transform.IsChildOf(first.transform), Is.True);
             int swordCount = first.GetComponent<BossSwordInventory>().LivingCount;
@@ -99,6 +135,7 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             yield return null;
             Assert.That(ActiveKing(), Is.Null);
             Assert.That(first == null, Is.True);
+            foreach (var wall in walls) Assert.That(wall.activeSelf, Is.False);
             float reviveDeadline = Time.realtimeSinceStartup + 15f;
             while ((bool)isDead.GetValue(player) && Time.realtimeSinceStartup < reviveDeadline) yield return null;
             Assert.That(isDead.GetValue(player), Is.False);
@@ -110,6 +147,16 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             Assert.That(second.GetComponent<BossPhaseController>().CurrentPhase, Is.EqualTo(1));
             Assert.That(second.GetComponent<BossSwordInventory>().LivingCount, Is.EqualTo(swordCount));
             Assert.That(((Animator)intro.GetGenericBinding(animatorTrack)).transform.IsChildOf(second.transform), Is.True);
+            if (hasChairBlocks)
+            {
+                var grid = second.GetComponent<ChessBoardGrid>();
+                Assert.That(new UnityEditor.SerializedObject(grid).FindProperty("_visualSurface").objectReferenceValue, Is.Not.Null);
+                Assert.That(second.GetComponent<NavMeshAgent>().isOnNavMesh, Is.True);
+                yield return VerifyPhaseTwoSummon(second, grid, intro);
+                second.ReceiveDamage(second.MaxHealth);
+                Assert.That(second.IsDead, Is.True);
+                foreach (var wall in walls) Assert.That(wall.activeSelf, Is.False);
+            }
 
             BossHealth ActiveKing()
             {
@@ -129,6 +176,54 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
                 float deadline = Time.realtimeSinceStartup + 2f;
                 while (ActiveKing() == null && Time.realtimeSinceStartup < deadline) yield return null;
             }
+        }
+
+        private static IEnumerator VerifyPhaseTwoSummon(BossHealth king, ChessBoardGrid grid, PlayableDirector intro)
+        {
+            // 공격 선택 시점만 제어하고, 페이즈 전환과 소환은 씬의 실제 컴포넌트를 실행한다.
+            king.GetComponent<PhaseOneBrain>().enabled = false;
+            intro.Stop();
+            king.ReceiveDamage(king.MaxHealth * .45f);
+            Assert.That(king.GetComponent<BossPhaseController>().CurrentPhase, Is.EqualTo(2));
+            var gate = king.GetComponent<BossCombatGate>();
+            float deadline = Time.realtimeSinceStartup + 20f;
+            while (!gate.IsOpen && Time.realtimeSinceStartup < deadline) yield return null;
+            Assert.That(gate.IsOpen, Is.True);
+
+            var inventory = king.GetComponent<BossSwordInventory>();
+            Assert.That(inventory.LivingCount, Is.EqualTo(6));
+            foreach (var sword in inventory.Swords)
+            {
+                Assert.That(sword.TryLaunch(), Is.True);
+                Assert.That(sword.TryEmbed(), Is.True);
+                Assert.That(sword.TryBreak(), Is.True);
+            }
+            var runner = king.GetComponent<BossPatternRunner>();
+            var expected = king.GetComponent<ChessSummonCatalog>().Select(null, null);
+            Assert.That(expected.Kind, Is.EqualTo(ChessMinionKind.Colossus));
+            Assert.That(runner.TryRun(king.GetComponent<SummonPattern>()), Is.True);
+            var roster = king.GetComponent<BossSummonRoster>();
+            deadline = Time.realtimeSinceStartup + 5f;
+            while (roster.LivingCount == 0 && runner.CurrentPattern != null && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(roster.LivingCount, Is.EqualTo(expected.SummonCount));
+            var occupied = new System.Collections.Generic.HashSet<Vector2Int>();
+            foreach (var minion in Object.FindObjectsByType<ChessMinion>(FindObjectsSortMode.None))
+            {
+                Assert.That(minion.Kind, Is.EqualTo(expected.Kind));
+                Assert.That(minion.GetComponent<NavMeshAgent>().isOnNavMesh, Is.True);
+                Vector3 spawn = minion.transform.position;
+                Vector2Int cell = grid.WorldToCell(spawn);
+                Vector3 center = grid.CellToWorld(cell);
+                Assert.That(occupied.Add(cell), Is.True);
+                Assert.That(spawn.x, Is.EqualTo(center.x).Within(.05f));
+                Assert.That(spawn.z, Is.EqualTo(center.z).Within(.05f));
+                minion.GetComponent<BreakableHealth>().ReceiveDamage(10000f);
+            }
+            var groggy = king.GetComponent<BossGroggyController>();
+            Assert.That(groggy.IsGroggy, Is.True);
+            groggy.ExitGroggy();
+            Assert.That(inventory.LivingCount, Is.EqualTo(6));
         }
 
         [UnityTearDown]

@@ -16685,7 +16685,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3080234332100304911, guid: 6296e195d0ae7834eb35936044762054, type: 3}
       propertyPath: onPlayerRespawned.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: ClearCombat
+      value: EndCombat
       objectReference: {fileID: 0}
     - target: {fileID: 3080234332100304911, guid: 6296e195d0ae7834eb35936044762054, type: 3}
       propertyPath: onPlayerRespawned.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
@@ -16746,9 +16746,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3426690867263191034, guid: 6296e195d0ae7834eb35936044762054, type: 3}
       insertIndex: -1
       addedObject: {fileID: 592282748}
-    - targetCorrespondingSourceObject: {fileID: 3426690867263191034, guid: 6296e195d0ae7834eb35936044762054, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 592282747}
   m_SourcePrefab: {fileID: 100100000, guid: 6296e195d0ae7834eb35936044762054, type: 3}
 --- !u!4 &592282745 stripped
 Transform:
@@ -16760,34 +16757,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3426690867263191034, guid: 6296e195d0ae7834eb35936044762054, type: 3}
   m_PrefabInstance: {fileID: 592282744}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &592282747
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 592282746}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76e5c693a02c483d9fefa06d6f47af8b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CHG._02_Scripts.CombatSystem.BossDiedRelay
-  bossHealth: {fileID: 7106415415995298748}
-  onBossDied:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 592282748}
-        m_TargetAssemblyTypeName: CHG._02_Scripts.CombatSystem.CombatZone, Assembly-CSharp
-        m_MethodName: ClearCombat
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &592282748
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30559,6 +30528,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1080523236}
   - component: {fileID: 1080523235}
+  - component: {fileID: 1882088126}
   m_Layer: 0
   m_Name: Boss Appearance CutScene
   m_TagString: Untagged
@@ -30625,6 +30595,46 @@ PlayableDirector:
     - ca73844171ac317438f081e0a312d924: {fileID: 0}
     - 35552e3be0edf4f44950cd73459b5355: {fileID: 570290709}
     - 0f82c511628ac0f48a4b3d1a5e3cd334: {fileID: 0}
+--- !u!114 &1882088126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1080523234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfd61e6ed49c4bb6b1c30eeef45503d6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CWH.SCRIPTS.Cinematics.ChairBossEncounter
+  _chairTemplate: {fileID: 1418183266}
+  _bossTemplate: {fileID: 7106415415995298748}
+  _introBossAnimator: {fileID: 152159679273910910}
+  _introBossSignalReceiver: {fileID: 7396046238726815650}
+  _animatorTrack: {fileID: 6679097821557270539, guid: c6b404f522c2b6d40a19bf422c1b9090, type: 2}
+  _signalTrack: {fileID: -5946689236326134059, guid: c6b404f522c2b6d40a19bf422c1b9090, type: 2}
+  _intro: {fileID: 1080523235}
+  _phaseCutscene: {fileID: 1882088127}
+  _healthBar: {fileID: 464997587}
+  _debugControls: {fileID: 1746069762}
+  _characters: {fileID: 283573403}
+  _puzzleZone: {fileID: 1460140552}
+  _arenaWalls: {fileID: 1547099691}
+  _onBossDefeated:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 592282748}
+        m_TargetAssemblyTypeName: CHG._02_Scripts.CombatSystem.CombatZone, Assembly-CSharp
+        m_MethodName: ClearCombat
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &1080523236
 Transform:
   m_ObjectHideFlags: 0
@@ -39353,7 +39363,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1418183266
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39367,8 +39377,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoopChairPuzzle
   requiredBlocks:
-  - {fileID: 1213712960}
-  - {fileID: 969392870}
+  - {fileID: 1213712959}
+  - {fileID: 969392872}
   moveOffset: {x: 0, y: 0, z: 4}
   moveDuration: 2
   smoothMovement: 1
@@ -39378,40 +39388,16 @@ MonoBehaviour:
   onChairMoved:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1460140552}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1080523235}
-        m_TargetAssemblyTypeName: UnityEngine.Playables.PlayableDirector, UnityEngine
-        m_MethodName: Play
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: c6b404f522c2b6d40a19bf422c1b9090, type: 2}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Playables.PlayableAsset, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1547099691}
-        m_TargetAssemblyTypeName: Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Map.AppearanceWall, Daramge.Bosses
-        m_MethodName: TryAppearance
+      - m_Target: {fileID: 1882088126}
+        m_TargetAssemblyTypeName: CWH.SCRIPTS.Cinematics.ChairBossEncounter, Assembly-CSharp
+        m_MethodName: SpawnBoss
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument:
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &1418183267
@@ -39828,10 +39814,10 @@ PrefabInstance:
     - target: {fileID: 1873927138124756173, guid: 399b471aab5515947b6f4f449c5b21ce, type: 3}
       propertyPath: m_Events.m_Events.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 528759009788882494}
+      objectReference: {fileID: 1882088127}
     - target: {fileID: 1873927138124756173, guid: 399b471aab5515947b6f4f449c5b21ce, type: 3}
       propertyPath: m_Events.m_Events.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: RevealPhaseTwo
+      value: RevealBoundBoss
       objectReference: {fileID: 0}
     - target: {fileID: 1873927138124756173, guid: 399b471aab5515947b6f4f449c5b21ce, type: 3}
       propertyPath: m_Events.m_Events.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -39962,6 +39948,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 399b471aab5515947b6f4f449c5b21ce, type: 3}
+--- !u!114 &1882088127 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5824217886928332561, guid: 399b471aab5515947b6f4f449c5b21ce, type: 3}
+  m_PrefabInstance: {fileID: 1428110648}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05ad52647df72454aa544779415ee569, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::CWH.SCRIPTS.Cinematics.BossPhaseCutscene
 --- !u!4 &1428110649 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3320149424410655700, guid: 399b471aab5515947b6f4f449c5b21ce, type: 3}
@@ -43339,8 +43336,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b4b85f9610442168ed63552655d1fa8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Daramge.Bosses::Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Map.AppearanceWall
-  objs: []
+  m_EditorClassIdentifier: Daramge.Bosses::Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Map.AppearanceObj
+  objs:
+  - {fileID: 1698482238}
+  - {fileID: 595019761}
+  - {fileID: 1237555178}
+  - {fileID: 444551978}
 --- !u!1001 &1547328560
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92060,11 +92061,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
       propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: TryBroken
+      value: TryHide
       objectReference: {fileID: 0}
     - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
       propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Map.AppearanceWall, Daramge.Bosses
+      value: Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Map.AppearanceObj, Daramge.Bosses
       objectReference: {fileID: 0}
     - target: {fileID: -2158953491051892634, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
       propertyPath: deathEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -92134,6 +92135,14 @@ PrefabInstance:
       propertyPath: _director
       value: 
       objectReference: {fileID: 1080523235}
+    - target: {fileID: 2346691917327231199, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4159301037199602830, guid: 8727f529459716b4195d9e83dbc4e2c1, type: 3}
+      propertyPath: _visualSurface
+      value:
+      objectReference: {fileID: 1401261573}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
