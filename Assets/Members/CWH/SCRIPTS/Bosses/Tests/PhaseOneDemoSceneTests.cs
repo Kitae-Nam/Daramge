@@ -2,12 +2,16 @@
 using System.Collections;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Combat;
+using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Health;
+using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Patterns;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Movement;
 using NUnit.Framework;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -17,6 +21,7 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
     public sealed class PhaseOneDemoSceneTests
     {
         private Scene _loaded;
+        private Keyboard _testKeyboard;
         [UnityTest]
         public IEnumerator SavedDemoBootsWithTargetNavigationAndRequiredPatterns()
         {
@@ -47,10 +52,90 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             while (runner.CurrentPattern == null && Time.time < deadline) yield return null;
             Assert.That(runner.CurrentPattern, Is.Not.Null, "완성 씬의 자동 AI가 실제 공격을 시작해야 합니다.");
         }
+        [UnityTest]
+        public IEnumerator ChairPuzzleSpawnsAFreshKingAfterPlayerDeath()
+        {
+            // 배치 모드에도 씬의 키보드 입력 모듈이 참조할 장치를 제공한다.
+            if (Keyboard.current == null) _testKeyboard = InputSystem.AddDevice<Keyboard>();
+            // 씬의 기존 HitFeedback 설정에서 발생하는 색상 속성 오류만 허용한다.
+            LogAssert.Expect(LogType.Error, "Material 'Dark_Gray (Instance)' with Shader 'Universal Render Pipeline/Lit' doesn't have a color property ''");
+            _loaded = EditorSceneManager.LoadSceneInPlayMode("Assets/Members/CWH/SCENCES/DEV_SCENE_3.unity",
+                new LoadSceneParameters(LoadSceneMode.Additive));
+            yield return null;
+            var encounterType = System.Type.GetType("CWH.SCRIPTS.Cinematics.ChairBossEncounter, Assembly-CSharp");
+            Assert.That(encounterType, Is.Not.Null);
+            var encounter = (MonoBehaviour)Object.FindFirstObjectByType(encounterType);
+            Assert.That(encounter, Is.Not.Null);
+            var setup = new UnityEditor.SerializedObject(encounter);
+            var intro = (PlayableDirector)setup.FindProperty("_intro").objectReferenceValue;
+            var animatorTrack = setup.FindProperty("_animatorTrack").objectReferenceValue;
+            var characters = (Component)setup.FindProperty("_characters").objectReferenceValue;
+            int playerIndex = (int)characters.GetType().GetProperty("CurrentIndex").GetValue(characters);
+            var player = (Component)characters.GetType().GetMethod("GetPlayer").Invoke(characters, new object[] { playerIndex });
+            var playerHealth = player.GetType().GetProperty("Health").GetValue(player);
+            var isDead = player.GetType().GetProperty("IsDead");
+            var chairType = System.Type.GetType("CoopChairPuzzle, Assembly-CSharp");
+            var bossTemplate = (BossHealth)setup.FindProperty("_bossTemplate").objectReferenceValue;
+            Assert.That(bossTemplate.gameObject.activeSelf, Is.False);
+            Assert.That(ActiveKing(), Is.Null);
+
+            // QuickOutline이 최초 등장 때 기존 Read/Write 비활성 모델을 한 번씩 등록한다.
+            foreach (string mesh in new[] { "Handle_low.006", "White_King_mesh" })
+                foreach (string attribute in new[] { "vertices", "normals", "uv4" })
+                    LogAssert.Expect(LogType.Error,
+                        $"Not allowed to access {attribute} on mesh '{mesh}' (isReadable is false; Read/Write must be enabled in import settings)");
+            yield return SolveChair();
+            var first = ActiveKing();
+            Assert.That(first, Is.Not.Null);
+            Assert.That(intro.GetGenericBinding(animatorTrack), Is.TypeOf<Animator>());
+            Assert.That(((Animator)intro.GetGenericBinding(animatorTrack)).transform.IsChildOf(first.transform), Is.True);
+            int swordCount = first.GetComponent<BossSwordInventory>().LivingCount;
+            Assert.That(swordCount, Is.GreaterThan(0));
+            first.ReceiveDamage(first.MaxHealth * .1f);
+            Assert.That(first.HealthRatio, Is.LessThan(1f));
+
+            playerHealth.GetType().GetMethod("ApplyDamage").Invoke(playerHealth, new object[] { 10000f });
+            Assert.That(isDead.GetValue(player), Is.True);
+            yield return null;
+            Assert.That(ActiveKing(), Is.Null);
+            Assert.That(first == null, Is.True);
+            float reviveDeadline = Time.realtimeSinceStartup + 15f;
+            while ((bool)isDead.GetValue(player) && Time.realtimeSinceStartup < reviveDeadline) yield return null;
+            Assert.That(isDead.GetValue(player), Is.False);
+            yield return null;
+            yield return SolveChair();
+            var second = ActiveKing();
+            Assert.That(second, Is.Not.Null);
+            Assert.That(second.HealthRatio, Is.EqualTo(1f));
+            Assert.That(second.GetComponent<BossPhaseController>().CurrentPhase, Is.EqualTo(1));
+            Assert.That(second.GetComponent<BossSwordInventory>().LivingCount, Is.EqualTo(swordCount));
+            Assert.That(((Animator)intro.GetGenericBinding(animatorTrack)).transform.IsChildOf(second.transform), Is.True);
+
+            BossHealth ActiveKing()
+            {
+                foreach (var root in _loaded.GetRootGameObjects())
+                    if (root.activeInHierarchy && root.TryGetComponent(out BossHealth health)) return health;
+                return null;
+            }
+
+            IEnumerator SolveChair()
+            {
+                var chair = (MonoBehaviour)Object.FindFirstObjectByType(chairType);
+                Assert.That(chair, Is.Not.Null);
+                Assert.That(chairType.GetProperty("IsCompleted").GetValue(chair), Is.False);
+                chairType.GetField("moveDuration", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                    .SetValue(chair, .01f);
+                Assert.That(chairType.GetMethod("TryPullChair").Invoke(chair, null), Is.True);
+                float deadline = Time.realtimeSinceStartup + 2f;
+                while (ActiveKing() == null && Time.realtimeSinceStartup < deadline) yield return null;
+            }
+        }
+
         [UnityTearDown]
         public IEnumerator Cleanup()
         {
             if (_loaded.IsValid() && _loaded.isLoaded) yield return SceneManager.UnloadSceneAsync(_loaded);
+            if (_testKeyboard != null) InputSystem.RemoveDevice(_testKeyboard);
         }
     }
 }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Combat;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Health;
 using UnityEngine;
-using UnityEngine.AI;
 
 namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Summons
 {
@@ -57,24 +56,6 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Summons
             _health.RemoveDamageMultiplier(this);
             // 컷신이나 사망으로 정리한 기물은 처치 보상에 포함하지 않는다.
             if (hadMinions) WaveEnded?.Invoke(false);
-        }
-        /// <summary>같은 NavMesh 섬에서 서로 겹치지 않는 소환 위치를 먼저 확보한다.</summary>
-        public bool TryGetSpawnPoints(int count, out Vector3[] points)
-        {
-            var found = new List<Vector3>();
-            var path = new NavMeshPath();
-            for (int i = 0; i < 16 && found.Count < count; i++)
-            {
-                float radians = (i * 137.5f) * Mathf.Deg2Rad;
-                Vector3 desired = transform.position + new Vector3(Mathf.Cos(radians), 0f, Mathf.Sin(radians)) * 6f;
-                if (!NavMesh.SamplePosition(desired, out NavMeshHit hit, 2f, NavMesh.AllAreas)) continue;
-                if (!NavMesh.CalculatePath(transform.position, hit.position, NavMesh.AllAreas, path) || path.status != NavMeshPathStatus.PathComplete) continue;
-                if (Vector3.Distance(hit.position, transform.position) < 3f ||
-                    (found.Count > 0 && Vector3.Distance(found[0], hit.position) < 3f)) continue;
-                found.Add(hit.position);
-            }
-            points = found.ToArray();
-            return points.Length == count;
         }
         private void OnDisable()
         {

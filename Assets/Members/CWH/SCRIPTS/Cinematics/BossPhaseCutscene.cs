@@ -43,6 +43,21 @@ namespace CWH.SCRIPTS.Cinematics
             if (_phase != null) _phase.PhaseChanged += OnPhaseChanged;
         }
 
+        public void BindBoss(BossHealth health, Renderer body = null)
+        {
+            if (isActiveAndEnabled && _phase != null) _phase.PhaseChanged -= OnPhaseChanged;
+            Cancel();
+            _health = health;
+            _phase = health != null ? health.GetComponent<BossPhaseController>() : null;
+            _combatGate = health != null ? health.GetComponent<BossCombatGate>() : null;
+            _appearance = health != null ? health.GetComponent<ChessPhaseAppearance>() : null;
+            _body = body;
+            _hasPlayed = false;
+            if (isActiveAndEnabled && _phase != null) _phase.PhaseChanged += OnPhaseChanged;
+        }
+
+        public void RevealBoundBoss() => _appearance?.RevealPhaseTwo();
+
         private void OnPhaseChanged(int phase)
         {
             if (phase == 0) { Cancel(); return; }

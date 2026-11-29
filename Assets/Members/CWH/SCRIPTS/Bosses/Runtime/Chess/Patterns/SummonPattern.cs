@@ -23,6 +23,7 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Patterns
         private Vector3[] _points;
         private ChessMinion _chosen;
         private ChessSummonCatalog _catalog;
+        private ChessBoardGrid _board;
         private BossPhaseController _phase;
         private BossSwordInventory _inventory;
         private PhaseTwoSwordReplenisher _replenisher;
@@ -37,6 +38,7 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Patterns
         {
             _roster = GetComponent<BossSummonRoster>(); _target = GetComponent<BossTarget>();
             _runner = GetComponent<BossPatternRunner>(); _catalog = GetComponent<ChessSummonCatalog>();
+            _board = GetComponent<ChessBoardGrid>();
             _phase = GetComponent<BossPhaseController>();
             _inventory = GetComponent<BossSwordInventory>();
             _replenisher = GetComponent<PhaseTwoSwordReplenisher>();
@@ -53,14 +55,18 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Patterns
         private bool IsPhaseTwo => _phase != null && _phase.CurrentPhase == 2;
         public override bool CanExecute() => base.CanExecute() && !_restoreAfterGroggy &&
             IsPhaseTwo && _inventory != null && _inventory.LivingCount == 0 &&
-            _replenisher != null && _groggy != null && _roster.LivingCount == 0 && _target.HasTarget &&
+            _replenisher != null && _groggy != null && _roster.LivingCount == 0 && _target.HasTarget && _board != null &&
             _pawnPrefab != null && _knightPrefab != null && _firstWarning != null && _secondWarning != null &&
             (_gate == null || _gate.IsOpen);
         public override void BeginWarning()
         {
             _chosen = _catalog != null ? _catalog.Select(_pawnPrefab, _knightPrefab)
                 : (Random.value < 0.5f ? _pawnPrefab : _knightPrefab);
-            if (!_roster.TryGetSpawnPoints(_chosen.SummonCount, out _points)) { _runner.CancelCurrentPattern(); return; }
+            if (!ChessSummonPlacement.TryFind(_board, transform.position, _target.Target.position, _chosen, out _points))
+            {
+                _runner.CancelCurrentPattern();
+                return;
+            }
             _firstWarning.Show(_points[0], Vector3.forward, 1.6f);
             if (_points.Length == 2) _secondWarning.Show(_points[1], Vector3.forward, 1.6f);
             base.BeginWarning();
