@@ -146,6 +146,12 @@ namespace Daramge.BossUI.Members.CWH.SCRIPTS.UI
             RefreshPresentation();
         }
 
+        public void BindEncounterBoss(BossHealth boss, BossCutsceneGate intro)
+        {
+            _introCutscene = intro;
+            Bind(boss, _bossName, _portrait, _phaseCount);
+        }
+
         /// <summary>보스별 총 페이즈 수와 현재 페이즈(1부터)를 전투 코드에서 전달한다.</summary>
         public void SetPhaseState(int phaseCount, int currentPhase)
         {

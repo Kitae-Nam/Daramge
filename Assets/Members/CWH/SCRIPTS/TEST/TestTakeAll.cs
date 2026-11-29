@@ -13,8 +13,16 @@ namespace Memebers.CWH.SCRIPTS.TEST
         [SerializeField] private BossHealth bossHealth;
         [SerializeField] private BossGroggyController _bossGroggyController;
         [SerializeField] private RoarPattern _roarPattern;
+        public void BindBoss(BossHealth boss)
+        {
+            bossHealth = boss;
+            _bossGroggyController = boss != null ? boss.GetComponent<BossGroggyController>() : null;
+            _roarPattern = boss != null ? boss.GetComponent<RoarPattern>() : null;
+        }
+
         private void Update()
         {
+            if (bossHealth == null || Keyboard.current == null) return;
             if (Keyboard.current.rKey.wasPressedThisFrame)
                 bossHealth.ReceiveDamage(100f);
             if(Keyboard.current.shiftKey.isPressed&&Keyboard.current.eKey.wasPressedThisFrame)

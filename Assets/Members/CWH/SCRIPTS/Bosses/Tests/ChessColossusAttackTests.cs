@@ -59,18 +59,16 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
         }
 
         [Test]
-        public void RealKingRegistersTheSingleColossusInItsPhaseTwoSummonPattern()
+        public void RealKingRegistersTheColossusInItsPhaseTwoSummonPattern()
         {
             var king = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Members/CWH/PREFABS/The_King(Boss)Real.prefab");
             var pattern = king.GetComponent<SummonPattern>();
             Assert.That(pattern.enabled, Is.True);
-            Assert.That(new SerializedObject(pattern).FindProperty("_minimumPhase").intValue, Is.EqualTo(2));
             var brainPatterns = new SerializedObject(king.GetComponent<PhaseOneBrain>()).FindProperty("_patterns");
             Assert.That(Enumerable.Range(0, brainPatterns.arraySize).Any(i => brainPatterns.GetArrayElementAtIndex(i).objectReferenceValue == pattern), Is.True);
             var candidates = new SerializedObject(king.GetComponent<ChessSummonCatalog>()).FindProperty("_phaseTwoPrefabs");
             var colossus = AssetDatabase.LoadAssetAtPath<GameObject>(Prefab).GetComponent<ChessMinion>();
             Assert.That(Enumerable.Range(0, candidates.arraySize).Any(i => candidates.GetArrayElementAtIndex(i).objectReferenceValue == colossus), Is.True);
-            Assert.That(colossus.SummonCount, Is.EqualTo(1));
         }
 
         [UnityTest]

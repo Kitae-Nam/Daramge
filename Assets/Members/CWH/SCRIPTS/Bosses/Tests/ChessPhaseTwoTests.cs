@@ -507,6 +507,56 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
         }
 
         [UnityTest]
+        public IEnumerator SummonRequiresAnEmptyPhaseTwoInventoryAndRestoresSwordsAfterGroggy()
+        {
+            var summon = _boss.GetComponent<SummonPattern>();
+            var roster = _boss.GetComponent<BossSummonRoster>();
+            var groggy = _boss.GetComponent<BossGroggyController>();
+            Set(summon, "_warningDuration", .02f);
+            Set(summon, "_recoveryDuration", 0f);
+            Assert.That(Runner.TryRun(summon), Is.False);
+            yield return EnterPhaseTwo();
+            Assert.That(Inventory.LivingCount, Is.EqualTo(6));
+            Assert.That(Runner.TryRun(summon), Is.False);
+            foreach (BossSword sword in Inventory.Swords)
+            {
+                Assert.That(sword.TryLaunch(), Is.True);
+                Assert.That(sword.TryEmbed(), Is.True);
+                Assert.That(sword.TryBreak(), Is.True);
+            }
+
+            Assert.That(Runner.TryRun(summon), Is.True);
+            float deadline = Time.time + 2f;
+            while (Runner.CurrentPattern != null && Time.time < deadline) yield return null;
+            Assert.That(roster.LivingCount, Is.GreaterThan(0));
+            Assert.That(Runner.TryRun(summon), Is.False);
+            var pieces = Object.FindObjectsByType<ChessMinion>(FindObjectsSortMode.None);
+            var board = _boss.GetComponent<ChessBoardGrid>();
+            var occupied = new HashSet<Vector2Int>
+            {
+                board.WorldToCell(_boss.transform.position), board.WorldToCell(_player.transform.position)
+            };
+            for (int i = 0; i < pieces.Length; i++)
+            {
+                Vector3 position = pieces[i].transform.position;
+                Vector2Int cell = board.WorldToCell(position);
+                Vector3 center = board.CellToWorld(cell);
+                Assert.That(position.x, Is.EqualTo(center.x).Within(.05f));
+                Assert.That(position.z, Is.EqualTo(center.z).Within(.05f));
+                Assert.That(occupied.Add(cell), Is.True);
+                Assert.That(pieces[i].GetComponent<NavMeshAgent>().isOnNavMesh, Is.True);
+                Assert.That(groggy.IsGroggy, Is.False);
+                pieces[i].GetComponent<BreakableHealth>().ReceiveDamage(10000f);
+            }
+            Assert.That(roster.LivingCount, Is.Zero);
+            Assert.That(groggy.IsGroggy, Is.True);
+            Assert.That(Inventory.LivingCount, Is.Zero);
+            groggy.ExitGroggy();
+            Assert.That(Inventory.LivingCount, Is.EqualTo(6));
+            Assert.That(Runner.TryRun(summon), Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator CompletionSequentialThrowEntersGroggyAfterAllLaunchedSwordsBreak()
         {
             yield return EnterPhaseTwo();
