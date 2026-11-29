@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using CHG._02_Scripts.CoreSystem.EventBusSystem;
 using CHG._02_Scripts.CoreSystem.TimeSystem;
@@ -185,6 +186,14 @@ namespace CHG._02_Scripts.UI
             _slotsPresenter = null;
             _listPresenter = null;
             _setPresenter = null;
+        }
+        
+        public void AddEquipment(EquipmentSO equipment)
+        {
+            if (equipment == null || Array.IndexOf(allEquipment, equipment) >= 0) return;
+
+            Array.Resize(ref allEquipment, allEquipment.Length + 1);
+            allEquipment[^1] = equipment;
         }
     }
 }
