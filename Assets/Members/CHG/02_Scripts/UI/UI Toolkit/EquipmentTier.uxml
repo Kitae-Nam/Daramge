@@ -3,6 +3,7 @@
     <ui:VisualElement name="tier" class="equipment-tier">
         <ui:Label name="tier-need" class="equipment-tier__need"/>
         <ui:Label name="tier-effect" class="equipment-tier__effect"/>
+        <ui:VisualElement picking-mode="Ignore" class="equipment-tier__star"/>
         <ui:Label name="tier-note" class="equipment-tier__note"/>
     </ui:VisualElement>
 </ui:UXML>

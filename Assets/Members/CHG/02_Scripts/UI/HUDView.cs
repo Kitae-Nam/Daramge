@@ -74,6 +74,8 @@ namespace CHG._02_Scripts.UI
             staminaGauge.UnregisterReferenceUnloadedCallback(HandleStaminaGaugeUnloaded);
             letterbox.UnregisterReferenceResolvedCallback(HandleLetterboxResolved); 
             letterbox.UnregisterReferenceUnloadedCallback(HandleLetterboxUnloaded); 
+            skillContainer.UnregisterReferenceResolvedCallback(HandleSkillContainerResolved);
+            skillContainer.UnregisterReferenceUnloadedCallback(HandleSkillContainerUnloaded);
             screenFade.UnregisterReferenceResolvedCallback(HandleScreenFadeResolved);
             screenFade.UnregisterReferenceUnloadedCallback(HandleScreenFadeUnloaded);
 
@@ -190,7 +192,7 @@ namespace CHG._02_Scripts.UI
 
         private void HandleSkillContainerUnloaded(VisualElement container)
         {
-            _skillBarPresenter = null;
+            _skillContainer = null;
             DisposeSkillBarPresenter();
         }
 

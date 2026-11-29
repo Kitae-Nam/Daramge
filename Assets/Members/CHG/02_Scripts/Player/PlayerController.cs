@@ -8,6 +8,7 @@ namespace CHG._02_Scripts.Player
     public class PlayerController : Agent.Agent
     {
         [field: SerializeField] public PlayerInputSO PlayerInput { get; private set; }
+        [field: SerializeField] public Sprite Icon { get; private set; }
         [SerializeField] private StateListSO playerStates;
         
         private StateMachine _stateMachine;
