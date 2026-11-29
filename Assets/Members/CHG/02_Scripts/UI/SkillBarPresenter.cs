@@ -14,6 +14,8 @@ namespace CHG._02_Scripts.UI
         private const string IconClass = "skill-slot__icon";
         private const string CooldownClass = "skill-slot__cooldown";
         private const string KeyClass = "skill-slot__key";
+        private const string FrameClass = "skill-slot__frame";
+        private const string CooldownStateClass = "skill-slot--cooldown";
 
         private readonly VisualElement _container;
         private readonly List<(ISkill skill, VisualElement root, CooldownOverlay cooldown)> _slots = new();
@@ -31,8 +33,12 @@ namespace CHG._02_Scripts.UI
 
         public void Tick()
         {
-            foreach ((ISkill skill, _, CooldownOverlay cooldown) in _slots)
-                cooldown.Value = 1f - skill.NormalizedCooldown;
+            foreach ((ISkill skill, VisualElement root, CooldownOverlay cooldown) in _slots)
+            {
+                float normalizedCooldown = skill.NormalizedCooldown;
+                cooldown.Value = 1f - normalizedCooldown;
+                root.EnableInClassList(CooldownStateClass, normalizedCooldown < 1f);
+            }
         }
         
         public void Dispose()
@@ -46,6 +52,9 @@ namespace CHG._02_Scripts.UI
         {
             VisualElement root = new() { pickingMode = PickingMode.Ignore };
             root.AddToClassList(SlotClass);
+
+            VisualElement frame = new() { pickingMode = PickingMode.Ignore };
+            frame.AddToClassList(FrameClass);
             
             VisualElement icon = new() {pickingMode = PickingMode.Ignore};
             icon.AddToClassList(IconClass);
@@ -58,8 +67,9 @@ namespace CHG._02_Scripts.UI
             
             key.AddToClassList(KeyClass);
 
-            root.Add(icon);
-            root.Add(cooldown);
+            frame.Add(icon);
+            frame.Add(cooldown);
+            root.Add(frame);
             root.Add(key);
             _container.Add(root);
             _slots.Add((skill, root, cooldown));

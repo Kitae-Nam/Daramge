@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CHG._02_Scripts.Player.Equipment;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace CHG._02_Scripts.UI.Presenter
@@ -72,7 +71,7 @@ namespace CHG._02_Scripts.UI.Presenter
 
         private static string FormatSetNames(EquipmentSO equipment)
             => string.Join("  ", equipment.Set.Where(set => set != null).Distinct()
-                .Select(set => $"<color=#{ColorUtility.ToHtmlStringRGB(set.Color)}>{set.DisplayName}</color>"));
+                .Select(set => set.DisplayName));
 
         private void HandleEquipmentChanged(EquipmentPart part) => RefreshRows();
 
