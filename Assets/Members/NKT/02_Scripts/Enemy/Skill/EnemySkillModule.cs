@@ -73,5 +73,8 @@ namespace NKT.Enemy.Skill
             if (_currentSkill is { IsUsing: true })
                 _currentSkill.StopSkill();
         }
+        
+        public bool IsOnCooldown(int skillIndex) 
+            => _skillDict.TryGetValue(skillIndex, out ISkill skill) && skill.NormalizedCooldown < 1f;
     }
 }
