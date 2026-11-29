@@ -179,12 +179,16 @@ public class DashRotationPuzzle : MonoBehaviour
         TryRotate(signedLeverArm);
     }
 
-    public bool TryReceivePaddleHit(Transform attacker, int direction)
+    public bool TryReceivePaddleHit(Transform attacker, Vector3 paddlePosition)
     {
-        if (attacker == null || attacker != dashPlayer)
+        if (attacker == null || attacker != dashPlayer || rotatingObject == null)
             return false;
 
-        return TryRotate(direction);
+        Vector3 axis = rotatingObject.up;
+        Vector3 leverArm = Vector3.ProjectOnPlane(paddlePosition - rotatingObject.position, axis);
+        Vector3 pushDirection = Vector3.ProjectOnPlane(paddlePosition - attacker.position, axis).normalized;
+        float signedLeverArm = Vector3.Dot(Vector3.Cross(leverArm, pushDirection), axis);
+        return TryRotate(signedLeverArm);
     }
 
     private bool TryRotate(float signedLeverArm)

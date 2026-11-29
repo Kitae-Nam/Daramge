@@ -3,25 +3,24 @@ using CHG._02_Scripts.CombatSystem;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider))]
-public sealed class RailImpactPaddle : MonoBehaviour, IDamageable
+public class RailImpactPaddle : MonoBehaviour, IDamageable
 {
     [SerializeField] private DashRotationPuzzle rail;
     [SerializeField] private Transform player;
     [SerializeField] private Transform paddleVisual;
-    [SerializeField] private int direction = 1;
     [SerializeField, Min(0.1f)] private float noticeDistance = 7f;
 
     private Quaternion restRotation;
     private Vector3 restScale;
     private Coroutine feedback;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         restRotation = paddleVisual.localRotation;
         restScale = paddleVisual.localScale;
     }
 
-    private void LateUpdate()
+    protected virtual void LateUpdate()
     {
         if (feedback != null)
             return;
@@ -36,7 +35,7 @@ public sealed class RailImpactPaddle : MonoBehaviour, IDamageable
     public void ApplyDamage(DamageData damageData)
     {
         if (damageData.Attacker == null ||
-            !rail.TryReceivePaddleHit(damageData.Attacker.transform, direction))
+            !rail.TryReceivePaddleHit(damageData.Attacker.transform, transform.position))
             return;
 
         if (feedback != null)
@@ -56,7 +55,7 @@ public sealed class RailImpactPaddle : MonoBehaviour, IDamageable
         feedback = null;
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         if (feedback != null)
             StopCoroutine(feedback);
