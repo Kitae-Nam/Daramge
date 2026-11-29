@@ -72,6 +72,37 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
         }
 
         [UnityTest]
+        public IEnumerator ColossusHealthBarShowsRemainingHealthAfterDamage()
+        {
+            var staging = new GameObject("Inactive colossus setup");
+            staging.SetActive(false);
+            var colossus = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Prefab), staging.transform);
+            try
+            {
+                // 이동과 무관한 UI 검증이므로 테스트 씬에 NavMesh를 굽지 않는다.
+                colossus.GetComponent<NavMeshAgent>().enabled = false;
+                staging.SetActive(true);
+                var health = colossus.GetComponent<BreakableHealth>();
+                var canvas = GameObject.Find("Colossus Health Bar")?.GetComponent<Canvas>();
+                Assert.That(canvas, Is.Not.Null);
+                var fill = (RectTransform)canvas.transform.Find("BackGround/Fill");
+                float fullWidth = fill.rect.width;
+                yield return null;
+                Assert.That(canvas.enabled, Is.False);
+
+                health.ReceiveDamage(health.MaxHealth * .25f);
+                yield return null;
+                Assert.That(canvas.enabled, Is.True);
+                Assert.That(fill.rect.width, Is.EqualTo(fullWidth * .75f).Within(.01f));
+
+                health.RestoreFull();
+                yield return null;
+                Assert.That(canvas.enabled, Is.False);
+            }
+            finally { Object.Destroy(staging); }
+        }
+
+        [UnityTest]
         public IEnumerator PrefabSendsARealCameraImpulseOnTheGameplayChannel()
         {
             var managerType = System.Type.GetType("Unity.Cinemachine.CinemachineImpulseManager, Unity.Cinemachine", true);
