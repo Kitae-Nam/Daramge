@@ -1,14 +1,19 @@
+using CHG._02_Scripts.Player;
+using CHG._02_Scripts.Player.Respawn;
 using UnityEngine;
 
 [RequireComponent(typeof(BoxCollider))]
 public sealed class TrafficCarPlayerCollision : MonoBehaviour
 {
+    [SerializeField] private Transform respawnPoint;
+
     private int playerLayer;
 
     private void Awake()
     {
         playerLayer = LayerMask.NameToLayer("Player");
         GetComponent<BoxCollider>().isTrigger = true;
+        Debug.Assert(respawnPoint != null, $"respawn point is null : {gameObject.name}");
     }
 
     private void OnTriggerEnter(Collider other)
@@ -16,18 +21,15 @@ public sealed class TrafficCarPlayerCollision : MonoBehaviour
         if (other.gameObject.layer != playerLayer)
             return;
 
-        Transform player = other.attachedRigidbody != null
-            ? other.attachedRigidbody.transform
-            : other.transform;
+        PlayerController player = other.GetComponentInParent<PlayerController>();
 
-        HandlePlayerHit(player);
+        if (player != null)
+            HandlePlayerHit(player);
     }
 
-    private void HandlePlayerHit(Transform player)
+    private void HandlePlayerHit(PlayerController player)
     {
-        // TODO: 플레이어의 데미지 스크립트가 정해지면 아래에 연결하세요.
-        // var receiver = player.GetComponentInChildren<실제데미지스크립트>();
-        // if (receiver != null)
-        //     receiver.실제데미지메서드();
+        IRespawnable respawnable = player.GetModule<IRespawnable>();
+        respawnable?.RespawnAt(respawnPoint.position);
     }
 }
