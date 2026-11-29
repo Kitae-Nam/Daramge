@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.AI;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Combat;
 using Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Health;
 using UnityEngine;
@@ -34,6 +36,9 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
         private bool _swordRecalled;
         public ThrownBossSword ActiveSword => _active.Count > 0 ? _active[0] : null;
         public bool HasSword => _active.Count > 0;
+
+        /// <summary>실제로 파괴한 검만 알린다. 자연 회수·공격 취소에는 발생하지 않는다.</summary>
+        public event Action SwordBroken;
 
         public int AvailableCount =>
             _inventory != null ? _inventory.OrbitingCount : (!HasSword && _swordPrefab != null ? 1 : 0);
@@ -81,6 +86,10 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
             _combatGate = GetComponent<BossCombatGate>();
             _inventory = GetComponent<BossSwordInventory>();
             _phase = GetComponent<BossPhaseController>();
+            // 기존 씬·프리팹도 별도 Inspector 수정 없이 새 전환 조건에 연결한다.
+            // 이곳은 초기 조립만 맡고, 누적 집계와 전환 판단은 연결 컴포넌트에 맡긴다.
+            if (_phase != null && GetComponent<PhaseOneSwordBreakTransition>() == null)
+                gameObject.AddComponent<PhaseOneSwordBreakTransition>();
         }
 
         private void OnEnable()
@@ -301,6 +310,8 @@ namespace Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Weapons
 
             RefreshThrowFeedback();
             TryFinishThrowGroup();
+            // 기존 목록·보상 처리를 마친 뒤 알린다. 구독자가 전환하며 Clear를 호출해도 안전하다.
+            if (broken) SwordBroken?.Invoke();
         }
 
         private void RefreshThrowFeedback()

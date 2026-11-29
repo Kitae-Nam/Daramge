@@ -346,7 +346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2152b3e75b9f4671ab6de2ba7981bbe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Daramge.Bosses::Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Common.Health.BreakableHealth
-  _maxHealth: 160
+  _maxHealth: 8
 --- !u!114 &6486243994183556225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,7 +409,7 @@ MonoBehaviour:
   _scratchMaterial: {fileID: 2100000, guid: 04cf6b939dbf42e598b76ed540dea69c, type: 2}
   _scratchColor: {r: 0.16, g: 0.085, b: 0.055, a: 0.92}
   _scratchLifetime: 2.4
-  _scrapeSound: {fileID: 8300000, guid: a72c4d9b82c166d4a85013d162fd21ba, type: 3}
+  _scrapeSound: {fileID: 0}
 --- !u!114 &6486243994183556228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -426,8 +426,8 @@ MonoBehaviour:
   _landingRing: {fileID: 3432958286849152088, guid: 87ee7299dd44ed747af24dbb91bcd33b, type: 3}
   _sweepSparks: {fileID: 4021103657954561961, guid: 5c755f9bc5253ea418e919994537dcc7, type: 3}
   _hitEffect: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
-  _groundSound: {fileID: 8300000, guid: d761cbd3d012843919eaa563a15a4a91, type: 3}
-  _hitSound: {fileID: 8300000, guid: e680bdab2c6324e47aace87b5b4bcf7f, type: 3}
+  _groundSound: {fileID: 0}
+  _hitSound: {fileID: 0}
   _slamContactOffset: {x: 0.48, y: 1.52}
   _slamShake: 0.13
   _leapShake: 0.22
@@ -532,7 +532,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cd80d7e46b904a5f92aa9a0e6719b370, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Daramge.Bosses::Daramge.Bosses.Members.CWH.SCRIPTS.Bosses.Runtime.Chess.Movement.ChessColossusFacing
 --- !u!1 &2146826200224461960
 GameObject:

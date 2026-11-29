@@ -106,6 +106,82 @@ namespace Members.CWH.SCRIPTS.Bosses.Tests
             Assert.That(Inventory.OrbitingCount, Is.EqualTo(4));
         }
 
+        private IEnumerator BreakOnePhaseOneSword()
+        {
+            var controller = _boss.GetComponent<BossSwordController>();
+            ThrownBossSword thrown = controller.Throw(_player.transform, Vector3.forward * 10f, 2f);
+            Assert.That(thrown, Is.Not.Null);
+            float deadline = Time.time + 3f;
+            while (thrown.IsFlying && Time.time < deadline) yield return null;
+            Assert.That(thrown.IsEmbedded, Is.True);
+            BreakableHealth health = thrown.GetComponent<BreakableHealth>();
+            health.ReceiveDamage(1000f);
+            health.ReceiveDamage(1000f); // 같은 검을 다시 공격해도 누적 횟수가 증가하지 않아야 한다.
+            yield return null;
+            _boss.GetComponent<BossGroggyController>().ExitGroggy();
+        }
+
+        [UnityTest]
+        public IEnumerator FourBrokenSwordsTransitionAtFullHealthAndReplenishOnce()
+        {
+            var controller = _boss.GetComponent<BossSwordController>();
+            var health = _boss.GetComponent<BossHealth>();
+            var phase = _boss.GetComponent<BossPhaseController>();
+            Set(controller, "_breakBonusDamage", 0f);
+            Set(PhaseTwo, "_transitionDuration", 0.01f);
+            int transitions = 0;
+            phase.PhaseChanged += value => { if (value == 2) transitions++; };
+            for (int i = 0; i < 3; i++)
+            {
+                yield return BreakOnePhaseOneSword();
+                Assert.That(phase.CurrentPhase, Is.EqualTo(1), "세 자루까지는 1페이즈를 유지한다.");
+                controller.enabled = false;
+                controller.enabled = true; // 패턴 집계 초기화와 재활성화로 누적 기록이 사라지면 안 된다.
+            }
+            yield return BreakOnePhaseOneSword();
+            Assert.That(health.CurrentHealth, Is.EqualTo(health.MaxHealth));
+            Assert.That(phase.CurrentPhase, Is.EqualTo(2));
+            Assert.That(transitions, Is.EqualTo(1));
+            Assert.That(Inventory.LivingCount, Is.EqualTo(6), "기존 전환 경로로 검을 한 번 보충한다.");
+            health.ReceiveDamage(1f);
+            Assert.That(phase.CurrentPhase, Is.EqualTo(2), "체력이 여전히 높아도 1페이즈로 돌아가지 않는다.");
+            Assert.That(transitions, Is.EqualTo(1));
+        }
+
+        [UnityTest]
+        public IEnumerator RecallAndCancellationDoNotCountAsBrokenSwords()
+        {
+            var controller = _boss.GetComponent<BossSwordController>();
+            var phase = _boss.GetComponent<BossPhaseController>();
+            Set(controller, "_breakBonusDamage", 0f);
+            for (int i = 0; i < 3; i++) yield return BreakOnePhaseOneSword();
+            ThrownBossSword recalled = controller.Throw(_player.transform, Vector3.forward * 10f, 2f);
+            Assert.That(recalled, Is.Not.Null);
+            recalled.Recall();
+            controller.Clear();
+            yield return null;
+            Assert.That(phase.CurrentPhase, Is.EqualTo(1));
+            yield return BreakOnePhaseOneSword();
+            Assert.That(phase.CurrentPhase, Is.EqualTo(2));
+        }
+
+        [UnityTest]
+        public IEnumerator FatalFourthSwordBonusKeepsBossDeadInsteadOfStartingPhaseTwo()
+        {
+            var controller = _boss.GetComponent<BossSwordController>();
+            var health = _boss.GetComponent<BossHealth>();
+            var phase = _boss.GetComponent<BossPhaseController>();
+            Set(controller, "_breakBonusDamage", 0f);
+            for (int i = 0; i < 3; i++) yield return BreakOnePhaseOneSword();
+            int transitions = 0;
+            phase.PhaseChanged += value => { if (value == 2) transitions++; };
+            Set(controller, "_breakBonusDamage", health.MaxHealth);
+            yield return BreakOnePhaseOneSword();
+            Assert.That(health.IsDead, Is.True);
+            Assert.That(phase.CurrentPhase, Is.Zero);
+            Assert.That(transitions, Is.Zero);
+        }
+
         private IEnumerator EnterPhaseTwo()
         {
             Set(PhaseTwo, "_transitionDuration", 0.01f);
