@@ -4,9 +4,9 @@ using Unity.Behavior;
 using Unity.Properties;
 using UnityEngine;
 
-#if UNITY_EDITOR
 namespace NKT.Enemy.BT.Events
 {
+#if UNITY_EDITOR
     [CreateAssetMenu(menuName = "Behavior/Event Channels/AnimationChannel")]
 #endif
     [Serializable, GeneratePropertyBag]

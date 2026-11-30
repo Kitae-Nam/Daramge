@@ -1,3 +1,5 @@
+//이 폴더는 런타임 어셈블리(PlasticArmyMen.Core) 안에 있어서 빌드에 포함된다. 에디터 전용으로 막는다.
+#if UNITY_EDITOR
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -121,3 +123,4 @@ namespace PlasticArmyMen.Core
         }
     }
 }
+#endif

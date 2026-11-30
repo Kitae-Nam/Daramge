@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace CHG._05.Graphic.Asset.DynamicMeshCutter.Scripts.Ragdoll
